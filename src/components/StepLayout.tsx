@@ -16,24 +16,23 @@ export function StepLayout({
   totalSteps = 6,
   showBack = true,
 }: StepLayoutProps) {
-  const prevStep = useAtelierStore((state) => state.prevStep)
+  const prevStep = useAtelierStore((s) => s.prevStep)
 
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ background: 'var(--color-black)' }}
+      style={{ background: 'var(--color-white, #fff)' }}
     >
       {/* Top bar */}
       <div
-        className="flex items-center justify-between"
-        style={{ padding: '24px 32px' }}
+        className="flex items-center justify-between px-4 py-4 md:px-8 md:py-6"
       >
         {showBack ? (
           <Button
             variant="ghost"
             size="sm"
             onClick={prevStep}
-            className="!text-white/50 hover:!text-white/80 hover:!border-white/20"
+            className="!text-black/40 hover:!text-black/70 hover:!border-black/15"
           >
             ← Înapoi
           </Button>
@@ -45,7 +44,7 @@ export function StepLayout({
           className="text-xs tracking-[0.3em] uppercase"
           style={{
             fontFamily: 'var(--font-body)',
-            color: 'rgba(255, 255, 255, 0.5)',
+            color: 'rgba(0, 0, 0, 0.4)',
           }}
         >
           Pasul {stepNumber} din {totalSteps}
@@ -53,7 +52,7 @@ export function StepLayout({
       </div>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 md:px-6">
         {children}
       </div>
 

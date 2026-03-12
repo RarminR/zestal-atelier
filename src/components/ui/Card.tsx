@@ -6,14 +6,31 @@ interface CardProps {
   children: ReactNode
   className?: string
   disabled?: boolean
+  role?: 'button' | 'radio' | 'checkbox'
+  ariaLabel?: string
+  ariaChecked?: boolean
 }
 
-export function Card({ selected = false, onClick, children, className = '', disabled = false }: CardProps) {
+export function Card({ 
+  selected = false, 
+  onClick, 
+  children, 
+  className = '', 
+  disabled = false,
+  role = 'button',
+  ariaLabel,
+  ariaChecked
+}: CardProps) {
+  const ariaProps = role === 'button' 
+    ? { 'aria-pressed': selected }
+    : { 'aria-checked': ariaChecked !== undefined ? ariaChecked : selected }
+
   return (
     <div
-      role="button"
+      role={role}
       tabIndex={disabled ? -1 : 0}
-      aria-pressed={selected}
+      {...ariaProps}
+      {...(ariaLabel && { 'aria-label': ariaLabel })}
       onClick={disabled ? undefined : onClick}
       onKeyDown={(e) => {
         if (!disabled && (e.key === 'Enter' || e.key === ' ')) {
@@ -23,7 +40,7 @@ export function Card({ selected = false, onClick, children, className = '', disa
       }}
       className={`
         relative cursor-pointer transition-all duration-300
-        border rounded-sm overflow-hidden
+        border rounded-sm overflow-hidden h-full
         ${selected
           ? 'border-mint shadow-[0_0_0_2px_#A1D6CA]'
           : 'border-gray-200 hover:border-gray-400 hover:shadow-card'

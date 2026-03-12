@@ -11,22 +11,22 @@ import { Step7LeadCapture } from './components/steps/Step7LeadCapture'
 import { LoadingTransition } from './components/LoadingTransition'
 import { Recommendation } from './components/Recommendation'
 
-const stepComponents: Record<number, React.ReactElement> = {
-  0: <Welcome />,
-  1: <Step1Occasion />,
-  2: <Step2StyleMood />,
-  3: <Step3Silhouette />,
-  4: <Step4Structure />,
-  5: <Step5Details />,
-  6: <Step6Personalization />,
-  7: <Step7LeadCapture />,
-  8: <LoadingTransition />,
-  9: <Recommendation />,
+const stepComponents: Record<number, () => React.ReactElement> = {
+  0: () => <Welcome />,
+  1: () => <Step1Occasion />,
+  2: () => <Step2StyleMood />,
+  3: () => <Step3Silhouette />,
+  4: () => <Step4Structure />,
+  5: () => <Step5Details />,
+  6: () => <Step6Personalization />,
+  7: () => <Step7LeadCapture />,
+  8: () => <LoadingTransition />,
+  9: () => <Recommendation />,
 }
 
 export default function App() {
   const currentStep = useAtelierStore((state) => state.currentStep)
-  const activeComponent = stepComponents[currentStep] ?? stepComponents[0]
+  const render = stepComponents[currentStep] ?? stepComponents[0]
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--color-black)' }}>
@@ -38,7 +38,7 @@ export default function App() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
         >
-          {activeComponent}
+          {render()}
         </motion.div>
       </AnimatePresence>
     </div>

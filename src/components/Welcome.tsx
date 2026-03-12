@@ -24,14 +24,14 @@ export function Welcome() {
 
   return (
     <motion.div
-      className="min-h-screen flex flex-col items-center justify-center px-6"
+      className="min-h-screen flex flex-col items-center justify-center px-4 md:px-6"
       style={{ background: 'var(--color-black)' }}
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
       <motion.h1
-        className="text-7xl tracking-[0.3em] uppercase"
+        className="text-4xl md:text-7xl tracking-[0.15em] md:tracking-[0.3em] uppercase"
         style={{
           fontFamily: 'var(--font-heading)',
           color: 'var(--color-white)',
@@ -63,7 +63,7 @@ export function Welcome() {
       />
 
       <motion.h2
-        className="text-3xl text-center"
+        className="text-2xl md:text-3xl text-center"
         style={{
           fontFamily: 'var(--font-heading)',
           color: 'var(--color-white)',
@@ -95,12 +95,12 @@ export function Welcome() {
         Vom descoperi împreună piesa perfectă pentru seara ta
       </motion.p>
 
-      <motion.div className="mt-10" variants={itemVariants}>
+      <motion.div className="mt-10 w-full md:w-auto" variants={itemVariants}>
         <Button
           variant="primary"
           size="lg"
           onClick={nextStep}
-          className="!border-white/20"
+          className="!border-white/20 w-full md:w-auto"
         >
           Începe experiența
         </Button>

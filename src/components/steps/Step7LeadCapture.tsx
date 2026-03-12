@@ -7,16 +7,14 @@ import { StepLayout } from '../StepLayout'
 import type { ContactMethod } from '../../types'
 
 const contactOptions: { value: ContactMethod; label: string }[] = [
+  { value: 'whatsapp', label: 'WhatsApp' },
   { value: 'phone', label: 'Telefon' },
   { value: 'email', label: 'Email' },
-  { value: 'whatsapp', label: 'WhatsApp' },
 ]
 
 export function Step7LeadCapture() {
-  const { setLeadData, nextStep } = useAtelierStore((state) => ({
-    setLeadData: state.setLeadData,
-    nextStep: state.nextStep,
-  }))
+  const setLeadData = useAtelierStore((s) => s.setLeadData)
+  const nextStep = useAtelierStore((s) => s.nextStep)
 
   const [firstName, setFirstName] = useState('')
   const [email, setEmail] = useState('')
@@ -70,7 +68,7 @@ export function Step7LeadCapture() {
   const getInputBorder = (field: string) => {
     if (errors[field as keyof typeof errors]) return '1px solid #f87171'
     if (focusedField === field) return '1px solid var(--color-mint)'
-    return '1px solid rgba(255, 255, 255, 0.2)'
+    return '1px solid rgba(0, 0, 0, 0.15)'
   }
 
   return (
@@ -86,7 +84,7 @@ export function Step7LeadCapture() {
           className="text-center mb-2"
           style={{
             fontFamily: 'var(--font-heading)',
-            color: 'var(--color-white)',
+            color: 'var(--color-black)',
             fontSize: 'var(--text-h2)',
             lineHeight: 1.3,
           }}
@@ -98,152 +96,208 @@ export function Step7LeadCapture() {
           className="text-center mb-8"
           style={{
             fontFamily: 'var(--font-body)',
-            color: 'rgba(255, 255, 255, 0.5)',
+            color: 'rgba(0, 0, 0, 0.5)',
             fontSize: 'var(--text-small)',
           }}
         >
-          Completeaz&#259; datele tale pentru a descoperi selec&#539;ia personalizat&#259;.
+          Atelierul nostru pregătește o selecție de piese bazată pe preferințele tale.
+          <br />
+          Lasă-ne datele tale pentru a descoperi recomandările personalizate și pentru a putea rezerva o sesiune de styling.
         </p>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="w-full flex flex-col items-center">
-          {/* First name */}
-          <motion.div
-            className="w-full mb-6"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.1, ease: 'easeOut' as const }}
-          >
-            <input
-              type="text"
-              value={firstName}
-              onChange={(e) => {
-                setFirstName(e.target.value)
-                if (errors.firstName)
-                  setErrors((prev) => ({ ...prev, firstName: undefined }))
-              }}
-              onFocus={() => setFocusedField('firstName')}
-              onBlur={() => setFocusedField(null)}
-              placeholder="Prenume"
-              className="placeholder:text-white/30"
-              style={{
-                width: '100%',
-                fontFamily: 'var(--font-body)',
-                fontSize: 'var(--text-body)',
-                color: 'var(--color-white)',
-                background: 'rgba(255, 255, 255, 0.04)',
-                border: 'none',
-                borderBottom: getInputBorder('firstName'),
-                padding: '12px 0',
-                outline: 'none',
-                transition: 'border-color 0.3s ease',
-              }}
-            />
-            {errors.firstName && (
-              <p
-                style={{
-                  color: '#f87171',
-                  fontSize: 'var(--text-xs)',
-                  fontFamily: 'var(--font-body)',
-                  marginTop: '4px',
-                }}
-              >
-                {errors.firstName}
-              </p>
-            )}
-          </motion.div>
+           {/* First name */}
+           <motion.div
+             className="w-full mb-6"
+             initial={{ opacity: 0, y: 12 }}
+             animate={{ opacity: 1, y: 0 }}
+             transition={{ duration: 0.35, delay: 0.1, ease: 'easeOut' as const }}
+           >
+             <label
+               htmlFor="firstName"
+               style={{
+                 display: 'block',
+                 fontFamily: 'var(--font-body)',
+                 fontSize: 'var(--text-xs)',
+                  color: 'rgba(0, 0, 0, 0.5)',
+                  marginBottom: '4px',
+                 letterSpacing: '0.05em',
+               }}
+             >
+               Prenume <span style={{ color: '#f87171' }}>*</span>
+             </label>
+             <input
+               id="firstName"
+               type="text"
+               value={firstName}
+               onChange={(e) => {
+                 setFirstName(e.target.value)
+                 if (errors.firstName)
+                   setErrors((prev) => ({ ...prev, firstName: undefined }))
+               }}
+               onFocus={() => setFocusedField('firstName')}
+               onBlur={() => setFocusedField(null)}
+               placeholder="Prenume"
+               className="placeholder:text-black/30"
+               aria-required="true"
+               aria-invalid={!!errors.firstName}
+               aria-describedby={errors.firstName ? 'firstName-error' : undefined}
+               style={{
+                 width: '100%',
+                 fontFamily: 'var(--font-body)',
+                 fontSize: 'var(--text-body)',
+                  color: 'var(--color-black)',
+                  background: 'transparent',
+                 border: 'none',
+                 borderBottom: getInputBorder('firstName'),
+                 padding: '12px 0',
+                 outline: 'none',
+                 transition: 'border-color 0.3s ease',
+               }}
+             />
+             {errors.firstName && (
+               <p
+                 id="firstName-error"
+                 style={{
+                   color: '#f87171',
+                   fontSize: 'var(--text-xs)',
+                   fontFamily: 'var(--font-body)',
+                   marginTop: '4px',
+                 }}
+               >
+                 {errors.firstName}
+               </p>
+             )}
+           </motion.div>
 
-          {/* Email */}
-          <motion.div
-            className="w-full mb-6"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.18, ease: 'easeOut' as const }}
-          >
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value)
-                if (errors.email)
-                  setErrors((prev) => ({ ...prev, email: undefined }))
-              }}
-              onFocus={() => setFocusedField('email')}
-              onBlur={() => setFocusedField(null)}
-              placeholder="Email"
-              className="placeholder:text-white/30"
-              style={{
-                width: '100%',
-                fontFamily: 'var(--font-body)',
-                fontSize: 'var(--text-body)',
-                color: 'var(--color-white)',
-                background: 'rgba(255, 255, 255, 0.04)',
-                border: 'none',
-                borderBottom: getInputBorder('email'),
-                padding: '12px 0',
-                outline: 'none',
-                transition: 'border-color 0.3s ease',
-              }}
-            />
-            {errors.email && (
-              <p
-                style={{
-                  color: '#f87171',
-                  fontSize: 'var(--text-xs)',
-                  fontFamily: 'var(--font-body)',
-                  marginTop: '4px',
-                }}
-              >
-                {errors.email}
-              </p>
-            )}
-          </motion.div>
+           {/* Email */}
+           <motion.div
+             className="w-full mb-6"
+             initial={{ opacity: 0, y: 12 }}
+             animate={{ opacity: 1, y: 0 }}
+             transition={{ duration: 0.35, delay: 0.18, ease: 'easeOut' as const }}
+           >
+             <label
+               htmlFor="email"
+               style={{
+                 display: 'block',
+                 fontFamily: 'var(--font-body)',
+                 fontSize: 'var(--text-xs)',
+                  color: 'rgba(0, 0, 0, 0.5)',
+                  marginBottom: '4px',
+                 letterSpacing: '0.05em',
+               }}
+             >
+               Email <span style={{ color: '#f87171' }}>*</span>
+             </label>
+             <input
+               id="email"
+               type="email"
+               value={email}
+               onChange={(e) => {
+                 setEmail(e.target.value)
+                 if (errors.email)
+                   setErrors((prev) => ({ ...prev, email: undefined }))
+               }}
+               onFocus={() => setFocusedField('email')}
+               onBlur={() => setFocusedField(null)}
+               placeholder="Email"
+               className="placeholder:text-black/30"
+               aria-required="true"
+               aria-invalid={!!errors.email}
+               aria-describedby={errors.email ? 'email-error' : undefined}
+               style={{
+                 width: '100%',
+                 fontFamily: 'var(--font-body)',
+                 fontSize: 'var(--text-body)',
+                  color: 'var(--color-black)',
+                  background: 'transparent',
+                 border: 'none',
+                 borderBottom: getInputBorder('email'),
+                 padding: '12px 0',
+                 outline: 'none',
+                 transition: 'border-color 0.3s ease',
+               }}
+             />
+             {errors.email && (
+               <p
+                 id="email-error"
+                 style={{
+                   color: '#f87171',
+                   fontSize: 'var(--text-xs)',
+                   fontFamily: 'var(--font-body)',
+                   marginTop: '4px',
+                 }}
+               >
+                 {errors.email}
+               </p>
+             )}
+           </motion.div>
 
-          {/* Phone */}
-          <motion.div
-            className="w-full mb-6"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.26, ease: 'easeOut' as const }}
-          >
-            <input
-              type="tel"
-              value={phone}
-              onChange={(e) => {
-                setPhone(e.target.value)
-                if (errors.phone)
-                  setErrors((prev) => ({ ...prev, phone: undefined }))
-              }}
-              onFocus={() => setFocusedField('phone')}
-              onBlur={() => setFocusedField(null)}
-              placeholder="+40..."
-              className="placeholder:text-white/30"
-              style={{
-                width: '100%',
-                fontFamily: 'var(--font-body)',
-                fontSize: 'var(--text-body)',
-                color: 'var(--color-white)',
-                background: 'rgba(255, 255, 255, 0.04)',
-                border: 'none',
-                borderBottom: getInputBorder('phone'),
-                padding: '12px 0',
-                outline: 'none',
-                transition: 'border-color 0.3s ease',
-              }}
-            />
-            {errors.phone && (
-              <p
-                style={{
-                  color: '#f87171',
-                  fontSize: 'var(--text-xs)',
-                  fontFamily: 'var(--font-body)',
-                  marginTop: '4px',
-                }}
-              >
-                {errors.phone}
-              </p>
-            )}
-          </motion.div>
+           {/* Phone */}
+           <motion.div
+             className="w-full mb-6"
+             initial={{ opacity: 0, y: 12 }}
+             animate={{ opacity: 1, y: 0 }}
+             transition={{ duration: 0.35, delay: 0.26, ease: 'easeOut' as const }}
+           >
+             <label
+               htmlFor="phone"
+               style={{
+                 display: 'block',
+                 fontFamily: 'var(--font-body)',
+                 fontSize: 'var(--text-xs)',
+                  color: 'rgba(0, 0, 0, 0.5)',
+                  marginBottom: '4px',
+                 letterSpacing: '0.05em',
+               }}
+             >
+               Telefon <span style={{ color: '#f87171' }}>*</span>
+             </label>
+             <input
+               id="phone"
+               type="tel"
+               value={phone}
+               onChange={(e) => {
+                 setPhone(e.target.value)
+                 if (errors.phone)
+                   setErrors((prev) => ({ ...prev, phone: undefined }))
+               }}
+               onFocus={() => setFocusedField('phone')}
+               onBlur={() => setFocusedField(null)}
+               placeholder="+40..."
+               className="placeholder:text-black/30"
+               aria-required="true"
+               aria-invalid={!!errors.phone}
+               aria-describedby={errors.phone ? 'phone-error' : undefined}
+               style={{
+                 width: '100%',
+                 fontFamily: 'var(--font-body)',
+                 fontSize: 'var(--text-body)',
+                  color: 'var(--color-black)',
+                  background: 'transparent',
+                 border: 'none',
+                 borderBottom: getInputBorder('phone'),
+                 padding: '12px 0',
+                 outline: 'none',
+                 transition: 'border-color 0.3s ease',
+               }}
+             />
+             {errors.phone && (
+               <p
+                 id="phone-error"
+                 style={{
+                   color: '#f87171',
+                   fontSize: 'var(--text-xs)',
+                   fontFamily: 'var(--font-body)',
+                   marginTop: '4px',
+                 }}
+               >
+                 {errors.phone}
+               </p>
+             )}
+           </motion.div>
 
           {/* Contact method chips */}
           <motion.div
@@ -256,14 +310,14 @@ export function Step7LeadCapture() {
               className="mb-3"
               style={{
                 fontFamily: 'var(--font-body)',
-                color: 'rgba(255, 255, 255, 0.5)',
+                color: 'rgba(0, 0, 0, 0.5)',
                 fontSize: 'var(--text-xs)',
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
               }}
             >
-              Metod&#259; preferat&#259; de contact{' '}
-              <span style={{ color: 'rgba(255, 255, 255, 0.3)' }}>
+              Metodă preferată de contact{' '}
+              <span style={{ color: 'rgba(0, 0, 0, 0.3)' }}>
                 (op&#539;ional)
               </span>
             </p>
@@ -277,27 +331,27 @@ export function Step7LeadCapture() {
                       contactMethod === method.value ? undefined : method.value
                     )
                   }
-                  className="flex-1 cursor-pointer"
-                  style={{
-                    fontFamily: 'var(--font-body)',
-                    fontSize: 'var(--text-xs)',
-                    color:
-                      contactMethod === method.value
-                        ? 'var(--color-mint)'
-                        : 'rgba(255, 255, 255, 0.6)',
-                    background:
-                      contactMethod === method.value
-                        ? 'rgba(161, 214, 202, 0.1)'
-                        : 'rgba(255, 255, 255, 0.04)',
-                    border:
-                      contactMethod === method.value
-                        ? '1px solid var(--color-mint)'
-                        : '1px solid rgba(255, 255, 255, 0.15)',
-                    borderRadius: 'var(--radius-sm)',
-                    padding: '8px 0',
-                    transition: 'all 0.3s ease',
-                    letterSpacing: '0.05em',
-                  }}
+                   className="flex-1 cursor-pointer min-h-[44px]"
+                   style={{
+                     fontFamily: 'var(--font-body)',
+                     fontSize: 'var(--text-xs)',
+                      color:
+                        contactMethod === method.value
+                          ? 'var(--color-mint)'
+                          : 'rgba(0, 0, 0, 0.6)',
+                      background:
+                        contactMethod === method.value
+                          ? 'rgba(161, 214, 202, 0.1)'
+                          : 'rgba(0, 0, 0, 0.03)',
+                      border:
+                        contactMethod === method.value
+                          ? '1px solid var(--color-mint)'
+                          : '1px solid rgba(0, 0, 0, 0.15)',
+                     borderRadius: 'var(--radius-sm)',
+                     padding: '10px 0',
+                     transition: 'all 0.3s ease',
+                     letterSpacing: '0.05em',
+                   }}
                 >
                   {method.label}
                 </button>
@@ -307,12 +361,13 @@ export function Step7LeadCapture() {
 
           {/* Submit */}
           <motion.div
+            className="w-full md:w-auto"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: 0.42, ease: 'easeOut' as const }}
           >
-            <Button type="submit" variant="primary" size="lg">
-              Descover&#259; selec&#539;ia mea Zestal
+            <Button type="submit" variant="primary" size="lg" className="w-full md:w-auto">
+              Descoperă selecția mea Zestal
             </Button>
           </motion.div>
         </form>

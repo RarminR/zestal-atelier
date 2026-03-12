@@ -6,11 +6,9 @@ import type { StyleMood } from '../../types'
 import { StepLayout } from '../StepLayout'
 
 export function Step2StyleMood() {
-  const { selections, setSelection, nextStep } = useAtelierStore((state) => ({
-    selections: state.selections,
-    setSelection: state.setSelection,
-    nextStep: state.nextStep,
-  }))
+  const selections = useAtelierStore((s) => s.selections)
+  const setSelection = useAtelierStore((s) => s.setSelection)
+  const nextStep = useAtelierStore((s) => s.nextStep)
 
   const primarySelected = selections.style_primary
   const secondarySelected = selections.style_secondary
@@ -39,48 +37,63 @@ export function Step2StyleMood() {
         className="flex flex-col items-center w-full"
       >
         <h2
-          className="text-3xl text-center mb-2"
+          className="text-2xl md:text-3xl text-center mb-2"
           style={{
             fontFamily: 'var(--font-heading)',
-            color: 'var(--color-white)',
+            color: 'var(--color-black)',
             lineHeight: 1.3,
           }}
         >
-          Care este starea ta de spirit pentru aceast&#259; sear&#259;?
+          Ce energie vrei să transmită ținuta ta?
         </h2>
 
         <p
-          className="text-xs tracking-widest uppercase text-center mb-8"
+          className="text-sm text-center mb-1"
           style={{
             fontFamily: 'var(--font-body)',
-            color: 'rgba(255, 255, 255, 0.4)',
+            color: 'rgba(0, 0, 0, 0.5)',
           }}
         >
-          Alege p&#226;n&#259; la 2 st&#259;ri de spirit
+          Alege stilurile care te reprezintă cel mai bine.
+          <br />
+          Poți selecta maximum două opțiuni.
         </p>
 
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 max-w-3xl w-full">
+        <p
+          className="text-xs text-center mb-6 md:mb-8"
+          style={{
+            fontFamily: 'var(--font-body)',
+            color: 'rgba(0, 0, 0, 0.35)',
+          }}
+        >
+          Prima selecție → stil principal · A doua selecție → stil secundar
+        </p>
+
+        <div className="grid grid-cols-2 gap-3 md:gap-4 md:grid-cols-3 max-w-3xl w-full">
           {styleMoodOptions.map((option, index) => (
             <motion.div
-              key={option.value}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.35,
-                delay: index * 0.06,
-                ease: 'easeOut' as const,
-              }}
-            >
+                          key={option.value}
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.35,
+                            delay: index * 0.06,
+                            ease: 'easeOut' as const,
+                          }}
+                          className="h-full"
+                        >
               <Card
+                role="checkbox"
                 selected={isSelected(option.value)}
+                ariaLabel={option.label}
                 onClick={() => handleSelect(option.value)}
-                className="p-4 bg-white/[0.04] hover:bg-white/[0.08]"
+                className="p-4 bg-black/[0.03] hover:bg-black/[0.06]"
               >
                 <p
                   className="text-sm font-medium mb-1"
                   style={{
                     fontFamily: 'var(--font-heading)',
-                    color: 'var(--color-white)',
+                    color: 'var(--color-black)',
                     fontSize: '1.05rem',
                   }}
                 >
@@ -91,7 +104,7 @@ export function Step2StyleMood() {
                     className="text-xs leading-relaxed"
                     style={{
                       fontFamily: 'var(--font-body)',
-                      color: 'rgba(255, 255, 255, 0.5)',
+                      color: 'rgba(0, 0, 0, 0.5)',
                     }}
                   >
                     {option.description}
@@ -102,14 +115,26 @@ export function Step2StyleMood() {
           ))}
         </div>
 
-        <div className="mt-10">
+        <p
+          className="text-xs text-center mt-4 mb-4"
+          style={{
+            fontFamily: 'var(--font-body)',
+            color: 'rgba(0, 0, 0, 0.35)',
+            fontStyle: 'italic',
+          }}
+        >
+          Selecțiile tale ne ajută să rafinăm direcția stilistică.
+        </p>
+
+        <div className="mt-2 md:mt-4 w-full md:w-auto">
           <Button
             variant="primary"
             size="lg"
+            className="w-full md:w-auto"
             disabled={!primarySelected && !secondarySelected}
             onClick={nextStep}
           >
-            Continu&#259;
+            Continuă
           </Button>
         </div>
       </motion.div>

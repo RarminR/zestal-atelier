@@ -181,3 +181,112 @@
 - Store import: `useAtelierStore` from `'./store'` barrel — works correctly
 - Build passes clean: `tsc -b && vite build` with 450 modules, zero errors
 - No `import type` needed in App.tsx — all imports are value imports (components, functions)
+
+## [2026-03-12] Vercel Deployment Config + Git Init (Task 21) Complete
+- `vercel.json` created with minimal SPA config: buildCommand, outputDirectory, framework, rewrites for SPA routing
+- `.gitignore` already existed with standard Vite ignores; added `.sisyphus/evidence/` to prevent evidence commits
+- `index.html` updated with meta tags:
+  - `<meta name="description">` for SEO
+  - `<meta property="og:*">` for Open Graph (social sharing)
+  - viewport meta already present (no duplicate)
+- Build verification: `npm run build` passes clean (359.27 kB JS, 16.64 kB CSS gzipped)
+- Git initialization: `git init && git add . && git commit -m "feat: ZESTAL Digital Atelier — complete lead magnet SPA"`
+  - Initial commit includes all 51 files (components, styles, config, PDFs, .sisyphus/)
+  - Commit hash: 9829f6f
+  - `.git` directory verified to exist
+- Vercel deployment ready: SPA routing configured, build output in dist/, no environment variables needed
+
+## Task 20: Vitest Setup + Critical Path Tests
+
+### Vitest Configuration
+- Vitest 4.x uses `/// <reference types="vitest/config" />` triple-slash directive in vite.config.ts to extend defineConfig with `test` property — no separate vitest.config.ts needed
+- jsdom environment + globals: true enables `describe/it/expect` without imports (though explicit imports still recommended for verbatimModuleSyntax)
+- Setup file `src/test/setup.ts` only needs `import '@testing-library/jest-dom'` for DOM matchers
+
+### Engine Testing Patterns
+- `getRecommendations()` is a pure function — no mocking needed, just pass selections + dresses array
+- Scoring formula: event(30) + style_primary(20) + style_secondary(10) + silhouette(20) + structure(10) + details(2 each, cap 10) = max 90
+- Detail score cap is applied incrementally: `Math.min(detailScore + 2, 10)` — so 5 matching details = 10 pts not 10+
+- Empty selections → all 3 results get 0% and fallback reason "Selecție curatoriată de atelier"
+- `makeDress()` factory pattern effective for creating test fixtures with tag overrides
+
+### Store Testing Patterns
+- Zustand stores can be tested without React: `useAtelierStore.getState()` and `useAtelierStore.setState()` directly
+- Must reset store state in `beforeEach` — Zustand stores are singletons that persist between tests
+- `vi.stubGlobal('localStorage', mockLocalStorage)` works well for jsdom environment
+- `setLeadData` does NOT call `nextStep()` — confirmed by test
+- Step 7 guard: `nextStep()` at step 7 is blocked unless `leadData` is set
+- `setRecommendations` sets both `recommendations` and `isComplete: true` atomically
+
+### Test Counts
+- Engine tests: 12 (8 getRecommendations + 4 getLeadPriority)
+- Store tests: 13 (1 initial + 4 navigation + 3 selection + 3 leadData + 1 recommendations + 1 reset)
+- Total: 25 tests, all passing in ~7ms execution time
+
+## [2026-03-12] Task 22: Accessibility & SEO Meta Complete
+
+### ARIA Implementation Strategy
+- Card.tsx enhanced with optional `role` prop (button | radio | checkbox) and `ariaLabel` prop
+- Single-select steps (Step1, Step3, Step4, Step6 sections): use `role="radio"` with `aria-checked={selected}`
+- Multi-select steps (Step2, Step5): use `role="checkbox"` with `aria-checked={selected}`
+- All cards receive `ariaLabel={option.label}` for accessible names
+- Card component maintains backward compatibility: default role="button" with aria-pressed for non-step usage
+
+### Form Accessibility (Step7LeadCapture)
+- Each input now has a visible `<label>` element with `htmlFor` matching input `id`
+- Required fields marked with red asterisk (*) in label text
+- All required inputs have `aria-required="true"`
+- Error states use `aria-invalid={!!errors.fieldName}` and `aria-describedby={errors.fieldName ? 'fieldName-error' : undefined}`
+- Error messages have matching `id="fieldName-error"` for proper association
+- Contact method chips remain optional (no aria-required)
+
+### ProgressBar Accessibility
+- Added `role="progressbar"` to container div
+- `aria-valuenow={Math.round(progress)}` reflects current percentage (0-100)
+- `aria-valuemin={0}` and `aria-valuemax={100}` define the range
+- `aria-label="Progress: Step X of Y"` provides context for screen readers
+- Progress bar remains visual-only (no text overlay) — aria-label provides the announcement
+
+### JSON-LD Structured Data
+- Added Organization schema to index.html `<head>`
+- Schema includes: @context, @type, name, description, url
+- Improves SEO for search engines and social media crawlers
+- No impact on visual rendering or JavaScript functionality
+
+### Build Verification
+- `npm run build` passes with 0 errors: 361.14 kB JS (111.52 kB gzip), 17.51 kB CSS (4.18 kB gzip)
+- `npx tsc --noEmit` passes with 0 TypeScript errors
+- All ARIA attributes properly typed in Card.tsx props interface
+- No breaking changes to existing components or store
+
+### Key Learnings
+- Card.tsx role prop uses union type `'button' | 'radio' | 'checkbox'` for type safety
+- aria-pressed vs aria-checked: use aria-pressed for button role, aria-checked for radio/checkbox roles
+- Form labels must be visible (not hidden) for proper accessibility — red asterisk for required fields is sufficient visual indicator
+- aria-describedby links error messages to inputs — must match error message id exactly
+- ProgressBar aria-label includes step context ("Step X of Y") for better screen reader experience
+- All changes are additive — no existing functionality removed or modified
+
+## [2026-03-12] F2: Code Quality Review — APPROVED
+
+### Verdict
+```
+Build [PASS] | Tests [25 pass / 0 fail] | Files [29 clean / 0 issues] | VERDICT: APPROVE
+```
+
+### Automated Checks
+- `npx tsc --noEmit`: Exit 0, zero TypeScript errors
+- `npm run test`: 25/25 pass (engine: 12, store: 13), ~7ms execution
+- Anti-pattern grep (6 categories): All returned zero matches
+
+### Manual Review (29 files)
+- Zero `as any`, `@ts-ignore`, `@ts-expect-error`, `console.log`, empty catches, TODO/FIXME/HACK/XXX
+- Zero unused imports across all files
+- Zero AI slop: no over-abstraction, no generic variable names, no redundant type annotations
+- Only 2 JSDoc comments in entire codebase (on public API functions — appropriate)
+- Single catch block in `useAtelierStore.ts:59-61` is intentional resilience pattern with explanatory comment
+- `ease: 'easeOut' as const` pattern throughout Framer Motion transitions — correct for type safety
+- JSX section comments (`{/* Top bar */}`) are organizational markers, not commented-out code
+- `DressCard` in `Recommendation.tsx` is a justified local extraction for `.map()` rendering
+- All `import type` patterns correct per `verbatimModuleSyntax: true`
+- Consistent component patterns: all single-select steps share identical structure

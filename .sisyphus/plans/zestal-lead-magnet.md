@@ -1489,7 +1489,7 @@ Max Concurrent: 8 (Wave 2)
   - Files: `src/App.tsx, src/main.tsx`
   - Pre-commit: `npm run build`
 
-- [ ] 19. Responsive Adaptation (Mobile)
+- [x] 19. Responsive Adaptation (Mobile)
 
   **What to do**:
   - Review and adapt ALL components for mobile (320px — 768px):
@@ -1562,7 +1562,7 @@ Max Concurrent: 8 (Wave 2)
   - Files: Various component files
   - Pre-commit: `npm run build`
 
-- [ ] 20. Vitest Setup + Critical Path Tests
+- [x] 20. Vitest Setup + Critical Path Tests
 
   **What to do**:
   - Configure Vitest in `vite.config.ts`:
@@ -1634,7 +1634,7 @@ Max Concurrent: 8 (Wave 2)
   - Files: `vite.config.ts, src/test/setup.ts, src/engine/__tests__/recommend.test.ts, src/store/__tests__/useAtelierStore.test.ts`
   - Pre-commit: `npx vitest run`
 
-- [ ] 21. Vercel Deployment Config + Deploy
+- [x] 21. Vercel Deployment Config + Deploy
 
   **What to do**:
   - Create `vercel.json`:
@@ -1705,7 +1705,7 @@ Max Concurrent: 8 (Wave 2)
   - Files: `vercel.json, .gitignore, index.html`
   - Pre-commit: `npm run build`
 
-- [ ] 22. Accessibility & SEO Meta
+- [x] 22. Accessibility & SEO Meta
 
   **What to do**:
   - Add ARIA attributes to interactive elements across all components:

@@ -7,7 +7,9 @@ import { dresses } from '../data/dresses'
 const dots = [0, 1, 2] as const
 
 export function LoadingTransition() {
-  const { selections, goToStep, setRecommendations } = useAtelierStore()
+  const selections = useAtelierStore((s) => s.selections)
+  const goToStep = useAtelierStore((s) => s.goToStep)
+  const setRecommendations = useAtelierStore((s) => s.setRecommendations)
 
   useEffect(() => {
     const recs = getRecommendations(selections, dresses)

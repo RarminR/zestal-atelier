@@ -140,11 +140,9 @@ function DressCard({ rec }: { rec: RecommendationType }) {
 }
 
 export function Recommendation() {
-  const { recommendations, leadData, reset } = useAtelierStore((state) => ({
-    recommendations: state.recommendations,
-    leadData: state.leadData,
-    reset: state.reset,
-  }))
+  const recommendations = useAtelierStore((s) => s.recommendations)
+  const leadData = useAtelierStore((s) => s.leadData)
+  const reset = useAtelierStore((s) => s.reset)
 
   if (!recommendations || recommendations.length === 0) {
     return null
@@ -158,7 +156,7 @@ export function Recommendation() {
       style={{ background: 'var(--color-black)' }}
     >
       <motion.div
-        className="text-center pt-16 pb-8 px-6"
+        className="text-center pt-10 md:pt-16 pb-8 px-4 md:px-6"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -204,12 +202,12 @@ export function Recommendation() {
       </motion.div>
 
       <motion.div
-        className="max-w-6xl mx-auto px-6 mt-12"
+        className="max-w-6xl mx-auto px-4 md:px-6 mt-8 md:mt-12"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {recommendations.map((rec) => (
             <DressCard key={rec.dress.id} rec={rec} />
           ))}
@@ -217,18 +215,18 @@ export function Recommendation() {
       </motion.div>
 
       <motion.div
-        className="text-center mt-16 pb-16 px-6"
+        className="text-center mt-10 md:mt-16 pb-10 md:pb-16 px-4 md:px-6"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 1.2, ease: 'easeOut' as const }}
       >
-        <a href="#programare">
+        <a href="#programare" className="block w-full md:w-auto md:inline-block">
           <Button
             variant="primary"
             size="lg"
-            className="!border-white/20 hover:!bg-[var(--color-mint)] hover:!text-black"
+            className="w-full md:w-auto !border-white/20 hover:!bg-[var(--color-mint)] hover:!text-black"
           >
-            Programeaz&#259;-te &#238;n showroom
+            Programează-te în showroom
           </Button>
         </a>
 
@@ -253,7 +251,7 @@ export function Recommendation() {
           <button
             type="button"
             onClick={reset}
-            className="cursor-pointer hover:!text-white/40"
+            className="cursor-pointer hover:!text-white/40 min-h-[44px]"
             style={{
               fontFamily: 'var(--font-body)',
               color: 'rgba(255, 255, 255, 0.2)',

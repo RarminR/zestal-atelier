@@ -7,16 +7,22 @@ interface ProgressBarProps {
 
 export function ProgressBar({ currentStep, totalSteps }: ProgressBarProps) {
   const progress = (currentStep / totalSteps) * 100
+  const progressValue = Math.round(progress)
 
   return (
     <div
+      role="progressbar"
+      aria-valuenow={progressValue}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={`Progress: Step ${currentStep} of ${totalSteps}`}
       style={{
         position: 'fixed',
         bottom: 0,
         left: 0,
         right: 0,
         height: '2px',
-        background: 'rgba(255, 255, 255, 0.1)',
+        background: 'rgba(0, 0, 0, 0.08)',
         zIndex: 50,
       }}
     >
