@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "./design-tokens.css";
+@import "./typography.css";
+
+@theme {
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  --color-mint: #A1D6CA;
+  --color-mint-light: rgba(161, 214, 202, 0.2);
+  --color-gray-100: #F5F5F5;
+  --color-gray-200: #E5E5E5;
+  --color-gray-400: #9E9E9E;
+  --color-gray-600: #616161;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Roboto', 'Trebuchet MS', sans-serif;
+}
